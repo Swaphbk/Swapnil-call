@@ -1,0 +1,24 @@
+# Configuration only. No deployment is triggered by this file in the downloaded archive.
+services:
+  - type: web
+    name: swapnil-call-test
+    runtime: node
+    plan: free
+    buildCommand: node --test test.mjs relay.test.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: HOST
+        value: 0.0.0.0
+      - key: TEST_ACCESS_CODE
+        sync: false
+      - key: XIRSYS_IDENT
+        sync: false
+      - key: XIRSYS_SECRET
+        sync: false
+      - key: XIRSYS_CHANNEL
+        sync: false
